@@ -9,7 +9,7 @@ Note::Note()
     type = TypeNote::DS;
 
 }
-Note::Note(string id,int num,double val,TypeNote t)
+Note::Note(const std::string id,int num,double val,TypeNote t)
 {
     setIdMatiere(id);
     setNumInscription(num);
@@ -17,7 +17,7 @@ Note::Note(string id,int num,double val,TypeNote t)
     setType(t);
 }
 
-string Note::getIdMatiere() const
+std::string Note::getIdMatiere() const
 {
     return idMatiere;
 }
@@ -33,32 +33,32 @@ TypeNote Note::getType() const
 {
     return type;
 }
-void Note::setIdMatiere(string id)
+void Note::setIdMatiere(const std::string& id)
 {
     if(id.empty())
-        throw invalid_argument("identifiant matiere invalide");
+        throw std::invalid_argument("identifiant matiere invalide");
     idMatiere = id;
 }
 void Note::setNumInscription(int num)
 {
     if(num<=0)
-        throw invalid_argument("Numero inscription invalide");
+        throw std::invalid_argument("Numero inscription invalide");
     numInscription = num;
 }
 void Note::setValeur(double val)
 {
     if(val<0||val>20)
-        throw invalid_argument("la note doit etre entre 0 et 20");
+        throw std::invalid_argument("la note doit etre entre 0 et 20");
     valeur = val;
 }
 void Note::setType(TypeNote t)
 {
     if(t!=TypeNote::DS&& t!=TypeNote::TP && t!=TypeNote::Examen)
-        throw invalid_argument("Type de note invalide");
+        throw std::invalid_argument("Type de note invalide");
     type = t;
 
 }
-ostream& operator<<(ostream& os,const Note& n)
+std::ostream& operator<<(std::ostream& os,const Note& n)
 {
     os<<"ID MATIERE:"<<n.idMatiere<<endl;
     os<<"Numero inscription:"<<n.numInscription<<endl;
