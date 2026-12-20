@@ -15,16 +15,16 @@ private:
     std::vector<Matiere> matieres;
 public:
     GroupeModule();
-    GroupeModule(const std::string& id,string nom,double coef,const std::vector<Matiere>& mat);
+    GroupeModule(const std::string& id,const std::string& nom,double coef,const std::vector<Matiere>& mat);
     std::string getIdGM() const;
     std::string getNomGM() const;
     double getCoefGM() const;
     const std::vector<Matiere>& getMatieres() const;
-    void setIdGM(const std::string id);
-    void setNomGM(const std::string nom);
+    void setIdGM(const std::string& id);
+    void setNomGM(const std::string& nom);
     void setCoefGM(double coef);
     void setMatieres(const std::vector<Matiere>& mat);
-    void ajouterMatiere(Matiere m);
+    void ajouterMatiere(const Matiere& m);
     friend std::ostream& operator<<(std::ostream& os,const GroupeModule& gm);
 
 
