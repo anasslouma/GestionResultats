@@ -58,6 +58,15 @@ void GroupeModule::setMatieres(const std::vector<Matiere> mat)
         throw std::invalid_argument("le groupe module doit contenir au moins une matiere");
     matieres= mat;
 }
+void GroupeModule::ajouterMatiere(const Matiere& m) {
+    for (const Matiere& mat : matieres) {
+        if (mat.getIdMatiere() == m.getIdMatiere()) {
+            throw std::invalid_argument("Cette matière existe déjà");
+        }
+    }
+
+    matieres.push_back(m);
+}
 
 
 ostream& operator<<(ostream& os,const GroupeModule& gm)
