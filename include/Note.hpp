@@ -4,7 +4,7 @@
 #include<iostream>
 #include<string>
 
-using namespace std;
+
 
 enum class TypeNote
 {
@@ -15,22 +15,22 @@ enum class TypeNote
 class Note
 {
 private:
-    string idMatiere;
+    std::string idMatiere;
     int numInscription;
     double valeur;
     TypeNote type;
 public:
     Note();
-    Note(string id,int num,double val,TypeNote t);
-    string getIdMatiere() const;
+    Note(const string& id,int num,double val,TypeNote t);
+    std::string getIdMatiere() const;
     int getNumInscription() const;
     double getValeur() const;
     TypeNote getType() const;
-    void setIdMatiere(string id);
+    void setIdMatiere(const std::string& id);
     void setNumInscription(int num);
     void setValeur(double val);
     void setType(TypeNote t);
-    friend ostream& operator<<(ostream& os,const Note& n);
+    friend std::ostream& operator<<(std::ostream& os,const Note& n);
 
 
 
