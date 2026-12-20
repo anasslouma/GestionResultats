@@ -2,25 +2,25 @@
 #define MATIERE_HPP
 #include<iostream>
 #include<string>
-using namespace std;
+
 class Matiere{
     private:
-        string idMatiere;
-        string nomMatiere;
+        std::string idMatiere;
+        std::string nomMatiere;
         double coef;
         int idEnseignant;
     public:
         Matiere();
-        Matiere(string id,string nom,double c,int idEns);
-        string getIdMatiere() const;
-        string getNomMatiere() const;
+        Matiere(const std::string& id,const std::string& nom,double c,int idEns);
+        std::string getIdMatiere() const;
+        std::string getNomMatiere() const;
         double getCoef() const;
         int getIdEnseignant() const;
-        void setIdMatiere(string id);
-        void setNomMatiere(string nom);
+        void setIdMatiere(const std::string& id);
+        void setNomMatiere(const std::string& nom);
         void setCoef(double c);
         void setIdEnseignant(int idEns);
-        friend ostream& operator<<(ostream& os,const Matiere& m);
+        friend ostream& operator<<(std::ostream& os,const Matiere& m);
 
 
 
