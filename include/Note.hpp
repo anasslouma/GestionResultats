@@ -1,7 +1,7 @@
 #ifndef NOTE_HPP
 #define NOTE_HPP
 
-#include<iostream
+#include<iostream>
 #include<string>
 
 using namespace std;
