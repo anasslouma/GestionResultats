@@ -8,13 +8,14 @@ class Matiere{
         string idMatiere;
         string nomMatiere;
         double coef;
-        int idEnseigant;
+        int idEnseignant;
     public:
         Matiere();
         Matiere(string id,string nom,double c,int idEns);
         string getIdMatiere() const;
         string getNomMatiere() const;
         double getCoef() const;
+        int getIdEnseignant() const;
         void setIdMatiere(string id);
         void setNomMatiere(string nom);
         void setCoef(double c);
