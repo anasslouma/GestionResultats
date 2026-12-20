@@ -21,7 +21,7 @@ private:
     TypeNote type;
 public:
     Note();
-    Note(const string& id,int num,double val,TypeNote t);
+    Note(const std:: string& id,int num,double val,TypeNote t);
     std::string getIdMatiere() const;
     int getNumInscription() const;
     double getValeur() const;
