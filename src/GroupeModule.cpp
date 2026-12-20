@@ -9,19 +9,19 @@ GroupeModule::GroupeModule()
 
 
 }
-GroupeModule::GroupeModule(string id,string nom,double coef,vector<Matiere> mat)
+GroupeModule::GroupeModule(const std::string& id,const std::string& nom,double coef,const std::vector<Matiere> mat)
 {
     setIdGM(id);
     setNomGM(nom);
     setCoefGM(coef);
     setMatieres(mat);
 }
-string GroupeModule::getIdGM() const
+std::string GroupeModule::getIdGM() const
 {
 
 return idGM;
 }
-string GroupeModule::getNomGM() const
+std::string GroupeModule::getNomGM() const
 {
     return nomGM;
 
@@ -30,51 +30,41 @@ double GroupeModule::getCoefGM() const
 {
     return coefGM;
 }
-vector<Matiere> GroupeModule::getMatieres() const
+const std::vector<Matiere> GroupeModule::getMatieres() const
 {
     return matieres;
 }
-void GroupeModule::setIdGM(string id)
+void GroupeModule::setIdGM(const std::string id)
 {
     if(id.empty())
-        throw invalid_argument("Identifiant du groupe module invalide");
+        throw std::invalid_argument("Identifiant du groupe module invalide");
     idGM = id;
 }
 void GroupeModule::setNomGM(string nom)
 {
     if(nom.empty())
-        throw invalid_argument("nom du groupe module invalide");
+        throw std::invalid_argument("nom du groupe module invalide");
     nomGM=nom;
 }
 void GroupeModule::setCoefGM(double coef)
 {
     if(coef<=0)
-        throw invalid_argument("le coefficient doit etre positif");
+        throw std::invalid_argument("le coefficient doit etre positif");
     coefGM = coef;
 }
-void GroupeModule::setMatieres(vector<Matiere> mat)
+void GroupeModule::setMatieres(const std::vector<Matiere> mat)
 {
     if(mat.empty())
-        throw invalid_argument("le groupe module doit contenir au moins une matiere");
+        throw std::invalid_argument("le groupe module doit contenir au moins une matiere");
     matieres= mat;
 }
 
-void GroupeModule::ajouterMatiere(Matiere m)
-{
-    for(int i=0;i< matieres.size();i++)
-    {
-        if(matieres[i].getIdMatiere()==m.getIdMatiere())
-        {
-            throw invalid_argument("cette matiere existe deja");
-        }
-    }
-    matieres.push_back(m);
-}
+
 ostream& operator<<(ostream& os,const GroupeModule& gm)
 {
     os<<"ID Groupe Module :"<<gm.idGM<<endl;
     os<<"Nom:"<<gm.nomGM<<endl;
     os<<"Coefficient :"<<gm.coefGM<<endl;
-    os<<"Nombre de matieres :"<<gm.matieres.size()<<endl;
+
     return os;
 }
