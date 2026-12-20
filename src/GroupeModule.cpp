@@ -40,7 +40,7 @@ void GroupeModule::setIdGM(const std::string id)
         throw std::invalid_argument("Identifiant du groupe module invalide");
     idGM = id;
 }
-void GroupeModule::setNomGM(string nom)
+void GroupeModule::setNomGM(const std::string nom)
 {
     if(nom.empty())
         throw std::invalid_argument("nom du groupe module invalide");
@@ -69,11 +69,13 @@ void GroupeModule::ajouterMatiere(const Matiere& m) {
 }
 
 
-ostream& operator<<(ostream& os,const GroupeModule& gm)
+std::ostream& operator<<(std::ostream& os,const GroupeModule& gm)
 {
-    os<<"ID Groupe Module :"<<gm.idGM<<endl;
-    os<<"Nom:"<<gm.nomGM<<endl;
-    os<<"Coefficient :"<<gm.coefGM<<endl;
+    os<<"ID Groupe Module :"<<gm.idGM<<'\n';
+    os<<"Nom:"<<gm.nomGM<<'\n';
+    os<<"Coefficient :"<<gm.coefGM<<'\n';
+    os<<"nombre de matieres :" <<gm.matieres.size()<<'\n';
+
 
     return os;
 }
