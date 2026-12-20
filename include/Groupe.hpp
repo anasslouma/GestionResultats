@@ -40,7 +40,7 @@ public:
     void setNumGroupe(int num);
     void setModules(const std::vector<GroupeModule>& mods);
     void setEtudiants(const std::vector<Etudiant>& etuds);
-    friend ostream& operator<<(ostream& os, const Groupe& g);
+    friend ostream& operator<<(std::ostream& os, const Groupe& g);
 
 
 
