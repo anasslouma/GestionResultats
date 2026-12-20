@@ -5,27 +5,27 @@
 #include<vector>
 #include"Matiere.hpp"
 
-using namespace std;
+
 
 class GroupeModule{
 private:
-    string idGM;
-    string nomGM;
+    std::string idGM;
+    std::string nomGM;
     double coefGM;
-    vector<Matiere> matieres;
+    std::vector<Matiere> matieres;
 public:
     GroupeModule();
-    GroupeModule(string id,string nom,double coef,vector<Matiere> mat);
-    string getIdGM() const;
-    string getNomGM() const;
+    GroupeModule(const std::string& id,string nom,double coef,const std::vector<Matiere>& mat);
+    std::string getIdGM() const;
+    std::string getNomGM() const;
     double getCoefGM() const;
-    vector<Matiere> getMatieres() const;
-    void setIdGM(string id);
-    void setNomGM(string nom);
+    const std::vector<Matiere>& getMatieres() const;
+    void setIdGM(const std::string id);
+    void setNomGM(const std::string nom);
     void setCoefGM(double coef);
-    void setMatieres(vector<Matiere> mat);
+    void setMatieres(const std::vector<Matiere>& mat);
     void ajouterMatiere(Matiere m);
-    friend ostream& operator<<(ostream& os,const GroupeModule& gm);
+    friend std::ostream& operator<<(std::ostream& os,const GroupeModule& gm);
 
 
 };
