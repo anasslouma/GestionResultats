@@ -1,4 +1,4 @@
-#ifndef GROUPEMODULE_HPP
+ #ifndef GROUPEMODULE_HPP
 #define GROUPEMODULE_HPP
 #include<iostream>
 #include<string>
