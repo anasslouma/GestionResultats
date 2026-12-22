@@ -1,4 +1,4 @@
-#ifndef MATIERE_HPP
+ #ifndef MATIERE_HPP
 #define MATIERE_HPP
 #include<iostream>
 #include<string>
@@ -20,7 +20,7 @@ class Matiere{
         void setNomMatiere(const std::string& nom);
         void setCoef(double c);
         void setIdEnseignant(int idEns);
-        friend ostream& operator<<(std::ostream& os,const Matiere& m);
+        friend std::ostream& operator<<(std::ostream& os,const Matiere& m);
 
 
 
