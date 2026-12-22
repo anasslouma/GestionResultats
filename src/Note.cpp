@@ -1,4 +1,4 @@
-#include"Note.hpp"
+ #include"Note.hpp"
 #include<stdexcept>
 
 Note::Note()
@@ -9,7 +9,7 @@ Note::Note()
     type = TypeNote::DS;
 
 }
-Note::Note(const std::string id,int num,double val,TypeNote t)
+Note::Note(const std::string& id, int num, double val, TypeNote t)
 {
     setIdMatiere(id);
     setNumInscription(num);
@@ -60,9 +60,9 @@ void Note::setType(TypeNote t)
 }
 std::ostream& operator<<(std::ostream& os,const Note& n)
 {
-    os<<"ID MATIERE:"<<n.idMatiere<<endl;
-    os<<"Numero inscription:"<<n.numInscription<<endl;
-    os<<"Valeur: "<<n.valeur<<endl;
+    os<<"ID MATIERE:"<<n.idMatiere<<std::endl;
+    os<<"Numero inscription:"<<n.numInscription<<std::endl;
+    os<<"Valeur: "<<n.valeur<<std::endl;
     os<<"Type:";
     switch(n.type)
     {
