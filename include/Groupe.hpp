@@ -1,16 +1,14 @@
-#ifndef GROUPE_HPP
+ #ifndef GROUPE_HPP
 #define GROUPE_HPP
 
-#include<iostream>
-#include<string>
-#include<vector>
+#include <iostream>
+#include <string>
+#include <vector>
 
-#include"GroupeModule.hpp"
-#include"Etudiant.hpp"
+#include "GroupeModule.hpp"
+#include "Etudiant.hpp"
 
-
-
-class Groupe{
+class Groupe {
 private:
     std::string idGroupe;
     std::string niveau;
@@ -20,9 +18,14 @@ private:
 
     std::vector<GroupeModule> modules;
     std::vector<Etudiant> etudiants;
+
 public:
     Groupe();
-    Groupe(const std::string& id,const std::string& niv,const std::string& dip,const std::string& spec,int num,const std::vector<GroupeModules>& mods,const std::vector<Etudiant>& etuds);
+    Groupe(const std::string& id, const std::string& niv,
+           const std::string& dip, const std::string& spec,
+           int num, const std::vector<GroupeModule>& mods,
+           const std::vector<Etudiant>& etuds);
+
     std::string getIdGroupe() const;
     std::string getNiveau() const;
     std::string getDiplome() const;
@@ -32,7 +35,6 @@ public:
     const std::vector<GroupeModule>& getModules() const;
     const std::vector<Etudiant>& getEtudiants() const;
 
-
     void setIdGroupe(const std::string& id);
     void setNiveau(const std::string& niv);
     void setDiplome(const std::string& dip);
@@ -40,9 +42,8 @@ public:
     void setNumGroupe(int num);
     void setModules(const std::vector<GroupeModule>& mods);
     void setEtudiants(const std::vector<Etudiant>& etuds);
-    friend ostream& operator<<(std::ostream& os, const Groupe& g);
 
-
-
+    friend std::ostream& operator<<(std::ostream& os, const Groupe& g);
 };
+
 #endif
