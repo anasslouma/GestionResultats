@@ -1,4 +1,4 @@
-#include "Matiere.hpp"
+ #include "Matiere.hpp"
 #include<stdexcept>
  Matiere::Matiere()
  {
@@ -14,7 +14,7 @@
      setIdMatiere(id);
      setNomMatiere(nom);
      setCoef(c);
-     setIdEnseigant(idEns);
+     setIdEnseignant(idEns);
  }
  std::string Matiere::getIdMatiere() const{
      return idMatiere;
@@ -58,13 +58,13 @@
         throw std::invalid_argument("identifiant enseignant invalide");
      idEnseignant=idEns;
  }
- std::ostream& operator<<(std::ostream& os,const Matiere& m)
- {
-     os<< "ID Matiere:"<< m.idMatiere<<endl;
-     os<< "Nom Matiere:"<< m.nomMatiere<<endl;
-     os<< "Coefficient :"<< m.coef<<endl;
-     os<< "ID Enseignant :"<< m.idEnseignant<<endl;
-     return os;
- }
+
+     std::ostream& operator<<(std::ostream& os, const Matiere& m) {
+    os << "ID Matiere: " << m.idMatiere << std::endl;
+    os << "Nom Matiere: " << m.nomMatiere << std::endl;
+    os << "Coefficient: " << m.coef << std::endl;
+    os << "ID Enseignant: " << m.idEnseignant << std::endl;
+    return os;
+}
 
 
