@@ -1,4 +1,4 @@
-#ifndef NOTE_HPP
+ #ifndef NOTE_HPP
 #define NOTE_HPP
 
 #include<iostream>
