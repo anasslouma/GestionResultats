@@ -54,8 +54,7 @@ double GestionResultats::moyenneModule(int num, const GroupeModule& gm) const {
     double somme = 0, totalCoef = 0;
 
     for (size_t i = 0; i < matieres.size(); i++) {
-        somme += moyenneMatiere(num, matieres[i].getIdMatiere())
-                 * matieres[i].getCoef();
+        somme += moyenneMatiere(num, matieres[i].getIdMatiere() ) * matieres[i].getCoef();
         totalCoef += matieres[i].getCoef();
     }
 
@@ -68,17 +67,18 @@ double GestionResultats::moyenneGenerale(int num, const Groupe& g) const {
     double somme = 0, totalCoef = 0;
 
     for (size_t i = 0; i < modules.size(); i++) {
-        somme += moyenneModule(num, modules[i])
-                 * modules[i].getCoefGM();
+        somme += moyenneModule(num, modules[i]) * modules[i].getCoefGM();
         totalCoef += modules[i].getCoefGM();
     }
 
-    if (totalCoef == 0) return 0;
+    if (totalCoef == 0)
+        return 0;
     return somme / totalCoef;
 }
 
 string GestionResultats::resultat(double moyenne) const {
-    if (moyenne >= 10) return "Admis";
+    if (moyenne >= 10) 
+        return "Admis";
     return "Ajourne";
 }
 
